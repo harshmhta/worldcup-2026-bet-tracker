@@ -12,7 +12,7 @@
     "db:init": "node --experimental-strip-types scripts/init-db.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.39.0",
+    "@anthropic-ai/sdk": "^0.104.1",
     "better-sqlite3": "^11.8.1",
     "next": "^15.1.6",
     "react": "^19.0.0",

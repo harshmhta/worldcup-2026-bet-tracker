@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-canvas text-ink font-body antialiased;
+  background-image:
+    radial-gradient(1200px 600px at 50% -10%, rgba(46, 125, 50, 0.12), transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, rgba(240, 179, 35, 0.06), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* Tabular numerals for odds + money so columns line up. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-elevated bg-surface shadow-card;
+  }
+  .stat-value {
+    @apply font-display text-3xl tracking-wide tnum;
+  }
+  .stat-label {
+    @apply text-xs uppercase tracking-widest text-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-head text-sm font-semibold uppercase tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-pitch text-ink hover:bg-pitch-bright;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-canvas hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn border border-elevated bg-transparent text-ink hover:bg-elevated;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold;
+  }
+  .input {
+    @apply w-full rounded-lg border border-elevated bg-canvas px-3 py-2 text-ink placeholder:text-muted focus:border-pitch focus:outline-none focus:ring-1 focus:ring-pitch;
+  }
+  .label {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+}
+
+/* Recharts tooltip cursor + grid lines tuned for dark surfaces */
+.recharts-cartesian-grid line {
+  stroke: rgba(255, 255, 255, 0.06);
+}
+.recharts-tooltip-wrapper {
+  outline: none;
+}
